@@ -301,6 +301,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
 .toast button{color:#7FC4FF;font-weight:800;padding:6px 8px;border-radius:8px}
 .tabs{display:none}
+body.locked .bar .groups,body.locked .bar .search,body.locked .bar .ysel,body.locked .bar .crt,body.locked .bar [data-a=bell],body.locked .tabs [data-go=startups],body.locked .tabs .fab,body.locked .tabs [data-go=notifs],body.locked .tabs [data-go=posts],body.locked footer .w>div:not(:first-child){display:none!important}
+body.locked .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.locked #pendBar{display:none}
 .idwrap{position:relative;aspect-ratio:1012/638;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#0B2A66,#1F6FE5);box-shadow:0 18px 40px rgba(11,42,102,.25)}
 .idwrap img{width:100%;height:100%;display:block;opacity:0;transition:opacity .3s}.idwrap.ready img{opacity:1}
 .idwrap:not(.ready)::after{content:"Preparing ID…";position:absolute;inset:0;display:grid;place-items:center;color:#D5E2F7;font-weight:600;font-size:14px}
@@ -545,7 +548,7 @@ const pendingTr=()=>D.traction.filter(t=>t.status==='pending'&&inScope(SUx(t.sid
 const applicantsFor=s=>D.apps.filter(a=>a.sid===s.id&&['Submitted','Under review','Interview'].includes(a.status));
 
 /* ================= navigation model ================= */
-function navGroups(){const u=me(),g=[];
+function navGroups(){const u=me(),g=[];if(locked())return g;
  g.push({l:'Discover',items:[['startups','Startup directory','Browse every startup and who is recruiting','rocket','c-blue'],['roles','Open roles','Find a team that needs your skills','brief','c-mint'],['leaderboard','Leaderboard','Ranked by verified traction','trophy','c-amber'],['chapters','Chapters','SFA chapters across Bicol','bld','c-violet'],['members-dir','Membership directory','Everyone\u2019s membership status','shield','c-mint']]});
  g.push({l:'Happenings',items:[['posts','Events & competitions','Competitions, challenges, events and announcements','cal','c-coral']]});
  if(active(u)&&u.sid){const s=mySu(u),n=s&&canManage(u,s)?applicantsFor(s).length:0;g.push({l:'My startup',items:[['startup','Startup profile','Overview, team, roles, documents','rocket','c-blue',null,s&&s.id],['recruit','Recruitment','Status, open roles and applicants','brief','c-mint',n],['traction','Traction updates','Submit monthly metrics with proof','chart','c-amber']]})}
@@ -579,7 +582,7 @@ function renderBar(){const u=me(),g=navGroups(),n=unread();$('#barIn').classList
 
 /* ================= pages ================= */
 const PG={};
-PG.home=()=>{const u=me();if(!u)return landing();
+PG.home=()=>{const u=me();if(!u)return landing();if(u.status==='pending')return pendingHome();
  const s=mySu(u),pinned=D.posts.filter(p=>p.pinned&&(p.scope==='regional'||p.scope===u.ch));
  const up=D.posts.filter(p=>p.date>=today()&&(p.scope==='regional'||p.scope===u.ch)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
  let main='';
@@ -806,7 +809,7 @@ PG.settings=()=>{const u=me();if(!isReg(u))return noAccess();return `<div class=
 PG.notifs=()=>{const u=me();if(!u)return noAccess();const L=myNotifs();return `<div class="wrap">${ph('Account','Notifications','',L.some(n=>!isRead(n))?`<button class="btn soft" data-a="read-all">Mark all as read</button>`:'')}<div class="card">${pg('nt',L,15).items.map(nLi).join('')||'<p class="mut">You’re all caught up.</p>'}</div>${PGH.nt}</div>`};
 
 /* ================= render ================= */
-function render(){document.documentElement.dataset.theme=theme;deriveSid();if(!D.years.some(y=>y.id===S.year))S.year=D.activeYear;renderBar();const fn=PG[S.p]||PG.home;$('#view').innerHTML=fn()+footer();
+function render(){document.documentElement.dataset.theme=theme;deriveSid();{const u=me(),st=u?u.id+':'+u.status:'';if(LASTST&&u&&LASTST===u.id+':pending'&&u.status==='active')setTimeout(()=>toast('You\u2019re approved! Welcome to Founders Nook.'),50);LASTST=st}if(locked()&&S.p!=='home')S.p='home';document.body.classList.toggle('locked',locked());if(!D.years.some(y=>y.id===S.year))S.year=D.activeYear;renderBar();const fn=PG[S.p]||PG.home;$('#view').innerHTML=fn()+footer();
  ensureMids();if(S.p==='startups')renderSu();if(S.p==='members-dir')renderMem();if(S.p==='idcards')renderIds();hydrateCards();if(S.p==='roles')renderRoles();if(S.p==='users'&&$('#ures'))renderUsers();
  heroNet();glow()}
 const footer=()=>`<footer><div class="w"><div><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${LOGO(36)}<b style="font:800 18px Poppins;color:#fff">Founders Nook</b></div><p class="sm">The home of the Startup Founders Association – Bicol Region. Chapters at ${chActive().map(c=>esc(c.acr)).join(', ')}.</p></div>
@@ -814,7 +817,7 @@ const footer=()=>`<footer><div class="w"><div><div style="display:flex;gap:10px;
  <div><h4>Get involved</h4><a data-go="${me()?'posts':'join'}">${me()?'Events':'Join SFA'}</a><a data-go="posts">Competitions</a><a data-go="newsu">Register a startup</a></div>
  <div><h4>The association</h4><a data-go="chapters">Regional Council</a><a data-a="privacy">Privacy notice (RA 10173)</a><a data-a="top">Back to top ↑</a></div></div>
  <div class="bot"><span>© ${new Date().getFullYear()} SFA Bicol Regional Council</span><span>Preview build · sample data</span></div></footer>`;
-function go(p,id){if(p==='startup'&&!id)id=mySu(me())?.id;S.p=p;S.id=id||null;if(p==='startup'&&!S.keepTab)S.tab='overview';S.keepTab=false;if(p==='join'||p==='newsu'){S.step=1;S.wiz={}}openG=null;closeLayer();render();scrollTo(0,0)}
+function go(p,id){if(locked()&&!(p==='home'||(p==='join'&&!me()))){toast('This opens once your chapter officers approve your membership');p='home';id=null}if(p==='startup'&&!id)id=mySu(me())?.id;S.p=p;S.id=id||null;if(p==='startup'&&!S.keepTab)S.tab='overview';S.keepTab=false;if(p==='join'||p==='newsu'){S.step=1;S.wiz={}}openG=null;closeLayer();render();scrollTo(0,0)}
 
 /* ================= overlays ================= */
 const closeLayer=()=>$('#layer').innerHTML='';
@@ -828,12 +831,12 @@ const createItems=()=>{const u=me(),s=mySu(u),L=[];if(!active(u))return L;
  if(s&&canManage(u,s)){L.push(['go:traction','Submit traction update','chart','c-amber'],['edit-role','Post an open role','brief','c-mint'],['upload-doc','Upload a document','upload','c-blue'])}
  if(!u.sid)L.push(['go:newsu','Register a startup','rocket','c-mint'],['go:roles','Apply to an open role','brief','c-blue']);
  L.push(['go:posts','RSVP to an event','cal','c-coral']);return L};
-const menuHtml=()=>{const u=me();return `<div class="ntf">${av(u,42)}<div><p style="font-weight:700">${esc(u.name)}</p><span class="mut xs">${ROLE[u.role]}${u.ch?' · '+esc(CH(u.ch).acr):''}</span></div></div>
+const menuHtml=()=>{const u=me();if(locked())return `<div class="ntf">${av(u,42)}<div><p style="font-weight:700">${esc(u.name)}</p><span class="mut xs">Waiting for approval${u.ch?' · '+esc(CH(u.ch).acr):''}</span></div></div><button class="pi" data-a="theme"><span class="ico c-amber">${ic(theme==='dark'?'sun':'moon')}</span><div><b>${theme==='dark'?'Light':'Dark'} mode</b></div></button><button class="pi" data-a="logout"><span class="ico c-coral">${ic('out')}</span><div><b>Log out</b></div></button>`;return `<div class="ntf">${av(u,42)}<div><p style="font-weight:700">${esc(u.name)}</p><span class="mut xs">${ROLE[u.role]}${u.ch?' · '+esc(CH(u.ch).acr):''}</span></div></div>
  <button class="pi" data-go="myid"><span class="ico c-mint">${ic('shield')}</span><div><b>My membership ID</b><span>${esc(u.mid||'Issued after approval')}</span></div></button><button class="pi" data-go="profile"><span class="ico c-violet">${ic('user')}</span><div><b>My profile</b></div></button><button class="pi" data-go="notifs"><span class="ico c-blue">${ic('bell')}</span><div><b>Notifications</b></div></button>
  <button class="pi" data-a="theme"><span class="ico c-amber">${ic(theme==='dark'?'sun':'moon')}</span><div><b>${theme==='dark'?'Light':'Dark'} mode</b></div></button><button class="pi" data-a="logout"><span class="ico c-coral">${ic('out')}</span><div><b>Log out</b></div></button>`};
 
 let PI=[],PS=0;
-function palette(){$('#layer').innerHTML=`<div class="ov" data-close><div class="pal" role="dialog" aria-label="Search"><label class="field">${ic('search')}<input id="palQ" placeholder="Search startups, people, roles, events or pages…" autocomplete="off"></label><div class="res" id="palR"></div><div class="ft"><span><kbd>↑↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div></div>`;const q=$('#palQ');q.focus();PS=0;palDraw('');q.oninput=()=>{PS=0;palDraw(q.value)}}
+function palette(){if(locked()){toast('Search opens once your membership is approved');return}$('#layer').innerHTML=`<div class="ov" data-close><div class="pal" role="dialog" aria-label="Search"><label class="field">${ic('search')}<input id="palQ" placeholder="Search startups, people, roles, events or pages…" autocomplete="off"></label><div class="res" id="palR"></div><div class="ft"><span><kbd>↑↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div></div></div>`;const q=$('#palQ');q.focus();PS=0;palDraw('');q.oninput=()=>{PS=0;palDraw(q.value)}}
 function palDraw(v){const q=v.trim().toLowerCase(),m=s=>!q||String(s).toLowerCase().includes(q),u=me();
  const pages=navGroups().flatMap(g=>g.items).filter((x,i,a)=>a.findIndex(y=>y[0]===x[0])===i).filter(x=>m(x[1])).map(x=>({g:'Pages',i:x[3],l:x[1],a:()=>go(x[0],x[6])}));
  const sus=D.startups.filter(s=>s.status==='active'&&m(s.name+' '+s.tagline+' '+s.ind)).slice(0,6).map(s=>({g:'Startups',i:'rocket',l:s.name,sub:CH(s.ch).acr+' · '+s.ind,a:()=>go('startup',s.id)}));
@@ -999,6 +1002,21 @@ const fsize=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' K
 const safeName=n=>String(n).replace(/[^\w.-]/g,'_').slice(-80);
 const safeLink=v=>/^https:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v);
 Object.assign(TITLES,{post:'Event details',years:'School years',data:'Data management'});
+
+/* ================= approval gate ================= */
+let LASTST='';
+function locked(){const u=me();return !!u&&u.status==='pending'}
+function pendingHome(){const u=me(),c=CH(u.ch),off=D.users.filter(x=>isOff(x)&&x.ch===u.ch),first=u.name.split(' ').filter(w=>!/\./.test(w))[0]||u.name,ren=!!u.renewal;
+ const rows=[['Name',u.name],['Email',u.email||'—'],['Chapter',u.ch?c.name:'—'],['Joining as',ROLE[u.role]||'Member'],['Course / year',[u.course,u.year].filter(Boolean).join(' · ')||'—'],['Submitted',fd(u.joined||Date.now())]];
+ return `<div class="wrap"><div class="card" style="max-width:860px;margin:8px auto 0;padding:clamp(20px,4vw,34px)">
+ <div class="kick">Membership ${ren?'renewal':'registration'}</div><h1>Almost there, ${esc(first)}!</h1>
+ <p class="lead">Your ${ren?'renewal for '+yLabel(D.activeYear):'registration'} is waiting for approval from the ${esc(c.acr)} chapter officers. The rest of Founders Nook opens as soon as you\u2019re approved, and this page updates by itself.</p>
+ <div class="steps" style="margin:24px 0"><div class="dn"><i>✓</i>Submitted</div><div class="on"><i>2</i>Officer review</div><div><i>3</i>Full access</div></div>
+ <div class="grid g2" style="gap:12px 20px;margin-bottom:18px">${rows.map(([k,v])=>`<div><span class="mut xs">${k}</span><div style="font-weight:600">${esc(v)}</div></div>`).join('')}</div>
+ <div class="li" style="border-top:1px solid var(--line);padding-top:14px"><span class="ico c-blue">${ic('users')}</span><div><b>Questions?</b><span class="mut sm">Contact your chapter officers${off.length?': '+off.map(o=>esc(o.name)+' ('+(o.role==='adviser'?'Adviser':'President')+')').join(', '):'.'}</span></div></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" data-a="check-status">${ic('clock')}Check my status</button><button class="btn ghost" data-a="logout">${ic('out')}Log out</button></div></div>
+ <div class="mvv" style="margin-top:22px"><div class="mv a" style="min-height:200px"><span class="ico">${ic('rocket')}</span><h3>Register</h3><p>Set up your startup profile and private document vault.</p></div><div class="mv b" style="min-height:200px"><span class="ico">${ic('users')}</span><h3>Build your team</h3><p>Join startups that are recruiting, or open your own for members.</p></div><div class="mv c" style="min-height:200px"><span class="ico">${ic('trophy')}</span><h3>Climb the board</h3><p>Verified traction moves your startup up the regional leaderboard.</p></div></div></div>`}
+A['check-status']=async()=>{if(REMOTE&&sb){try{await pullAll()}catch(e){toast(e.message);return}}render();if(locked())toast('Still waiting for approval. We\u2019ll open everything as soon as officers approve you.')};
 
 /* ================= pagination & top bar fit ================= */
 S.pg={};S.pp={};const PGH={};
