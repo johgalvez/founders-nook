@@ -301,6 +301,29 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 @keyframes tin{from{opacity:0;transform:translate(-50%,10px)}}
 .toast button{color:#7FC4FF;font-weight:800;padding:6px 8px;border-radius:8px}
 .tabs{display:none}
+.idwrap{position:relative;aspect-ratio:1012/638;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#0B2A66,#1F6FE5);box-shadow:0 18px 40px rgba(11,42,102,.25)}
+.idwrap img{width:100%;height:100%;display:block;opacity:0;transition:opacity .3s}.idwrap.ready img{opacity:1}
+.idwrap:not(.ready)::after{content:"Preparing ID…";position:absolute;inset:0;display:grid;place-items:center;color:#D5E2F7;font-weight:600;font-size:14px}
+h1,h2,h3,.li b,.ntf p,.sc-top h3,.pod .p b,.who span,.kc p{overflow-wrap:anywhere}
+td{overflow-wrap:anywhere}td.n,th{overflow-wrap:normal}
+.chip{max-width:100%;overflow:hidden}.st{flex:none}
+.sc-foot{flex-wrap:wrap;row-gap:8px}.sc-foot .avs{flex:none}
+.lr .nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .in>*{flex:none}.bar .in>.spacer{flex:1 1 0}.bar .search{flex:0 1 300px;width:auto}
+.in.snug .badge,.in.snug .search span,.in.snug .search kbd{display:none}
+.in.snug .search,.in.many .search{flex:none;width:42px;padding:0;justify-content:center}
+@media(min-width:1561px){.in.many:not(.snug) .search{flex:0 1 300px;width:auto;padding:0 12px;justify-content:flex-start}}
+.in.tight .groups{display:none}.in.tight .menuBtn{display:grid}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:16px;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.card .pager{background:none;border:0;padding:12px 0 0;border-top:1px solid var(--line);border-radius:0}
+.pgs{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.pgb{min-width:40px;height:40px;padding:0 10px;border-radius:11px;font-weight:700;font-size:14px;color:var(--mut);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.pgb:hover:not(:disabled){background:var(--ice);color:var(--blue)}
+.pgb.on{background:linear-gradient(135deg,#1F6FE5,#3B82F6);color:#fff;box-shadow:0 6px 14px rgba(31,111,229,.3)}
+.pgb:disabled{opacity:.35;cursor:not-allowed}.pgb svg{width:18px;height:18px}
+.pge{width:24px;text-align:center;color:var(--mut)}
+.pps{min-height:38px;margin-left:6px;font-size:14px;padding:0 8px}
+@media(max-width:600px){.pager{justify-content:center;text-align:center}.pager label{display:none}}
 .post{cursor:pointer}.post:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(11,42,102,.06),0 22px 44px rgba(11,42,102,.18)}.post{transition:transform .2s,box-shadow .2s}
 .ysel{min-height:42px;font-size:14px;padding:0 10px;max-width:190px}
 .rq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;padding:10px;border-radius:14px;background:var(--ice)}
@@ -325,7 +348,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
  .g2,.g3,.row2{grid-template-columns:minmax(0,1fr)}
  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
  .stat:nth-child(2){border-right:0}
- .bar .meName,.bar .badge,.bar .menuBtn{display:none}
+ .bar .meName,.bar .badge{display:none}.bar .in .menuBtn{display:none!important}
+ .bar .in{gap:4px;padding:8px 10px}.bar .in>.brand{flex:0 1 auto;min-width:0;overflow:hidden}.brand b{font-size:17px}.brand small{display:none}
  .toast{bottom:92px}
  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:55;background:color-mix(in srgb,var(--solid) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
  .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:11.5px;font-weight:600;color:var(--mut);border-radius:12px;position:relative}
@@ -376,7 +400,7 @@ const num=n=>Math.round(n).toLocaleString('en-PH');
 const ini=n=>String(n).replace(/^(Prof\.|Dr\.|Engr\.)\s*/,'').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const hue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',rocket:'<path d="M5 15c-1.5 1.3-2 4-2 6 2 0 4.7-.5 6-2"/><path d="m9 15-3-3a14 14 0 0 1 12-9 14 14 0 0 1-9 12z"/><circle cx="15" cy="9" r="1.5"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/>',grid:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',check:'<path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/>',chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',mega:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',bld:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',upload:'<path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',award:'<circle cx="12" cy="9" r="6"/><path d="m9 14.5-1.5 7L12 19l4.5 2.5-1.5-7"/>',pin:'<path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',down:'<path d="m6 9 6 6 6-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',map:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'};
+const P={home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',rocket:'<path d="M5 15c-1.5 1.3-2 4-2 6 2 0 4.7-.5 6-2"/><path d="m9 15-3-3a14 14 0 0 1 12-9 14 14 0 0 1-9 12z"/><circle cx="15" cy="9" r="1.5"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 20a7 7 0 0 0-4-6.3"/>',grid:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',check:'<path d="m9 11 3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/>',chart:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',mega:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',bld:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/>',sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',left:'<path d="M19 12H5M11 18l-6-6 6-6"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',login:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',upload:'<path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',pencil:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',award:'<circle cx="12" cy="9" r="6"/><path d="m9 14.5-1.5 7L12 19l4.5 2.5-1.5-7"/>',pin:'<path d="M12 17v5M9 3h6l-1 6 4 4H6l4-4z"/>',copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',down:'<path d="m6 9 6 6 6-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',map:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]||''}</svg>`;
 const LOGO=(s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F6FE5"/><stop offset="1" stop-color="#0B2A66"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg${s})"/><path d="M11 31V19a9 9 0 0 1 18 0v12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="22" r="3.4" fill="#22C99A"/></svg>`;
 
@@ -522,11 +546,11 @@ const applicantsFor=s=>D.apps.filter(a=>a.sid===s.id&&['Submitted','Under review
 
 /* ================= navigation model ================= */
 function navGroups(){const u=me(),g=[];
- g.push({l:'Discover',items:[['startups','Startup directory','Browse every startup and who is recruiting','rocket','c-blue'],['roles','Open roles','Find a team that needs your skills','brief','c-mint'],['leaderboard','Leaderboard','Ranked by verified traction','trophy','c-amber'],['chapters','Chapters','SFA chapters across Bicol','bld','c-violet']]});
+ g.push({l:'Discover',items:[['startups','Startup directory','Browse every startup and who is recruiting','rocket','c-blue'],['roles','Open roles','Find a team that needs your skills','brief','c-mint'],['leaderboard','Leaderboard','Ranked by verified traction','trophy','c-amber'],['chapters','Chapters','SFA chapters across Bicol','bld','c-violet'],['members-dir','Membership directory','Everyone\u2019s membership status','shield','c-mint']]});
  g.push({l:'Happenings',items:[['posts','Events & competitions','Competitions, challenges, events and announcements','cal','c-coral']]});
  if(active(u)&&u.sid){const s=mySu(u),n=s&&canManage(u,s)?applicantsFor(s).length:0;g.push({l:'My startup',items:[['startup','Startup profile','Overview, team, roles, documents','rocket','c-blue',null,s&&s.id],['recruit','Recruitment','Status, open roles and applicants','brief','c-mint',n],['traction','Traction updates','Submit monthly metrics with proof','chart','c-amber']]})}
  if(active(u)&&!u.sid&&(u.role==='seeker'||u.role==='founder'||u.role==='member'))g.push({l:'For you',items:[['myapps','My applications','Track where each application stands','inbox','c-blue',D.apps.filter(a=>a.uid===u.id&&['Submitted','Under review','Interview'].includes(a.status)).length||null],['newsu','Register a startup','Set up your startup in 3 steps','plus','c-mint'],['profile','My talent profile','Skills and "open to join" status','user','c-violet']]});
- if(isOff(u)||isReg(u)){const pa=pendingUsers().length+pendingSu().length,pt=pendingTr().length;g.push({l:'Manage',items:[['dashboard',isReg(u)?'Regional dashboard':'Chapter dashboard','Members, startups and activity','grid','c-blue'],['approvals','Approvals','Registrations waiting for review','check','c-mint',pa||null],['users',isReg(u)?'Users':'Members','Roles, status and transfers','users','c-violet'],['verify','Traction verification','Check proof and verify updates','shield','c-amber',pt||null],['reports','Reports','Accomplishment reports and exports','file','c-coral']]})}
+ if(isOff(u)||isReg(u)){const pa=pendingUsers().length+pendingSu().length,pt=pendingTr().length;g.push({l:'Manage',items:[['dashboard',isReg(u)?'Regional dashboard':'Chapter dashboard','Members, startups and activity','grid','c-blue'],['approvals','Approvals','Registrations waiting for review','check','c-mint',pa||null],['users',isReg(u)?'Users':'Members','Roles, status and transfers','users','c-violet'],['verify','Traction verification','Check proof and verify updates','shield','c-amber',pt||null],['reports','Reports','Accomplishment reports and exports','file','c-coral'],['idcards','Membership ID cards','Download and print IDs in bulk','user','c-blue']]})}
  if(isReg(u))g.push({l:'Admin',items:[['chapters','Chapters & schools','Add, edit or archive chapters','bld','c-violet'],['weights','Leaderboard weights','Which metrics count and how much','sliders','c-amber'],['audit','Audit log','Who did what, and when','shield','c-blue'],['years','School years','2026–2027, 2027–2028 and turnover','cal','c-mint'],['data','Data management','Backup, restore and clear data','trash','c-coral'],['settings','System settings','Application limits and rules','gear','c-blue']]});
  return g}
 const homeFor=u=>!u?'home':(isOff(u)||isReg(u))?'dashboard':'home';
@@ -534,12 +558,12 @@ const TITLES={home:'Home',startups:'Startup directory',startup:'Startup',roles:'
 
 /* ================= top bar ================= */
 let openG=null;
-function renderBar(){const u=me(),g=navGroups(),n=unread();$('#barIn').classList.toggle('many',g.length>=4);
+function renderBar(){const u=me(),g=navGroups(),n=unread();$('#barIn').classList.toggle('many',g.length>=4);setTimeout(fitBar,0);
  const inG=gr=>gr.items.some(x=>x[0]===S.p);
  $('#barIn').innerHTML=`<div class="brand" data-go="${homeFor(u)}" role="link" tabindex="0">${LOGO(40)}<div><b>Founders<span>Nook</span></b><small>SFA Bicol</small></div></div>
  <nav class="groups" aria-label="Main">${g.map((gr,i)=>{const dot=gr.items.some(x=>x[5]);return `<div><button class="gbtn ${inG(gr)?'on':''}" data-g="${i}" aria-expanded="${openG===i}">${gr.l}${dot?'<span class="dot"></span>':''}${ic('down')}</button>${openG===i?`<div class="panel">${gr.items.map(x=>`<button class="pi ${S.p===x[0]?'on':''}" data-go="${x[0]}" ${x[6]?`data-id="${x[6]}"`:''}><span class="ico ${x[4]}">${ic(x[3])}</span><div><b>${x[1]}</b><span>${x[2]}</span></div>${x[5]?`<i class="n">${x[5]}</i>`:''}</button>`).join('')}</div>`:''}</div>`}).join('')}</nav>
  <span class="spacer"></span>
- <select class="ysel fsel" id="ySel" aria-label="School year">${yOpts()}</select>
+ <select class="ysel fsel" id="ySel" aria-label="School year">${yOpts(1)}</select>
  <button class="search" data-a="palette">${ic('search')}<span>Search startups, people, roles…</span><kbd>Ctrl K</kbd></button>
  ${u?`${active(u)?`<button class="btn sm crt" data-a="create">${ic('plus')}Create</button>`:''}
  <button class="ibtn" data-a="bell" aria-label="Notifications">${ic('bell')}${n?`<span class="n">${n}</span>`:''}</button>
@@ -607,7 +631,7 @@ function renderSu(){const f=S.f,q=f.q.trim().toLowerCase();
  let L=D.startups.filter(s=>s.status==='active'&&(f.rec==='all'||s.rec===f.rec)&&(!f.ch.size||f.ch.has(s.ch))&&(f.stage==='all'||s.stage===f.stage)&&(f.ind==='all'||s.ind===f.ind)&&(!q||[s.name,s.tagline,s.ind,s.sdg,s.desc].join(' ').toLowerCase().includes(q)));
  const so={score:(a,b)=>score(b)-score(a),new:(a,b)=>b.created-a.created,az:(a,b)=>a.name.localeCompare(b.name),need:(a,b)=>D.roles.filter(r=>r.sid===b.id&&r.open).length-D.roles.filter(r=>r.sid===a.id&&r.open).length};L.sort(so[f.sort]);
  const A=[];if(f.q)A.push(['q','“'+esc(f.q)+'”']);if(f.rec!=='all')A.push(['rec',{open:'Open',invite:'Invite only',closed:'Not looking'}[f.rec]]);f.ch.forEach(c=>A.push(['ch:'+c,esc(CH(c).acr)]));if(f.stage!=='all')A.push(['stage',f.stage]);if(f.ind!=='all')A.push(['ind',f.ind]);
- $('#res').innerHTML=`<div class="active"><b>${L.length} startup${L.length===1?'':'s'} found</b>${A.map(([k,l])=>`<span class="x">${l}<button data-a="rmf" data-id="${k}" aria-label="Remove filter">${ic('x')}</button></span>`).join('')}${A.length?'<button class="clr" data-a="rmf" data-id="all">Clear all</button>':''}</div>`+(L.length?`<div class="sgrid">${L.map(scard).join('')}</div>`:empty('search','No startups match','Try removing a filter or searching for a broader word.','<button class="btn soft" data-a="rmf" data-id="all">Clear all filters</button>'))}
+ $('#res').innerHTML=`<div class="active"><b>${L.length} startup${L.length===1?'':'s'} found</b>${A.map(([k,l])=>`<span class="x">${l}<button data-a="rmf" data-id="${k}" aria-label="Remove filter">${ic('x')}</button></span>`).join('')}${A.length?'<button class="clr" data-a="rmf" data-id="all">Clear all</button>':''}</div>`+(L.length?`<div class="sgrid">${pg('su',L,12).items.map(scard).join('')}</div>${PGH.su}`:empty('search','No startups match','Try removing a filter or searching for a broader word.','<button class="btn soft" data-a="rmf" data-id="all">Clear all filters</button>'))}
 
 PG.startup=()=>{const s=SUx(S.id),u=me();if(!s)return notFound();
  if(s.status!=='active'&&!(canPrivate(u,s)))return notFound();
@@ -646,27 +670,27 @@ PG.roles=()=>{const f=S.rf;return `<div class="wrap">${ph('Discover','Open roles
 function renderRoles(){const f=S.rf,q=f.q.trim().toLowerCase(),u=me();
  let L=D.roles.filter(r=>{const s=SUx(r.sid);return r.open&&s&&s.status==='active'&&s.rec==='open'&&(f.ch==='all'||s.ch===f.ch)&&(f.setup==='all'||r.setup===f.setup)&&(f.comp==='all'||r.comp===f.comp)&&(!q||[r.title,...r.skills,s.name].join(' ').toLowerCase().includes(q))});
  L.sort(f.sort==='match'?(a,b)=>matchPct(u,b)-matchPct(u,a):f.sort==='hours'?(a,b)=>a.hours-b.hours:(a,b)=>a.title.localeCompare(b.title));
- $('#rres').innerHTML=`<div class="active"><b>${L.length} open role${L.length===1?'':'s'}</b></div>`+(L.length?`<div class="card">${L.map(r=>roleLi(r)).join('')}</div>`:empty('brief','No roles match','Try another chapter or a broader skill.'))}
+ $('#rres').innerHTML=`<div class="active"><b>${L.length} open role${L.length===1?'':'s'}</b></div>`+(L.length?`<div class="card">${pg('ro',L,10).items.map(r=>roleLi(r)).join('')}</div>${PGH.ro}`:empty('brief','No roles match','Try another chapter or a broader skill.'))}
 
 PG.leaderboard=()=>{const L=ranked(S.lb).filter(x=>S.lbInd==='all'||x.s.ind===S.lbInd);const p=[L[1],L[0],L[2]];
  return `<div class="wrap">${ph('Leaderboard','Startup traction leaderboard','Ranked by verified traction score out of 100. The Regional Council sets which metrics count and how much.',isReg(me())?`<button class="btn soft" data-go="weights">${ic('sliders')}Edit weights</button>`:'')}
  <div class="tool"><div class="seg">${[['all','Regional'],...chActive().map(c=>[c.id,c.acr])].map(([v,l])=>`<button data-a="lb" data-id="${v}" class="${S.lb===v?'on':''}">${esc(l)}</button>`).join('')}</div>${sel('lbind',[['all','All industries'],...INDS],S.lbInd,'fsel','aria-label="Industry"')}</div>
- ${L.length?`<div class="card" style="padding-bottom:6px"><div class="pod" style="padding:8px 6px 0;margin-bottom:6px">${p.map((x,i)=>x?`<div class="p p${[2,1,3][i]}" data-a="open-su" data-id="${x.s.id}">${logo(x.s)}<b>${esc(x.s.name)}</b><span class="mut xs">${x.sc} pts</span><div class="blk">${[2,1,3][i]}</div></div>`:'<div></div>').join('')}</div>${L.slice(3).map((x,i)=>lrow(x,i+4)).join('')}</div>`:empty('trophy','No startups here yet','Startups appear once their chapter approves them.')}</div>`};
+ ${L.length?`<div class="card" style="padding-bottom:6px"><div class="pod" style="padding:8px 6px 0;margin-bottom:6px">${p.map((x,i)=>x?`<div class="p p${[2,1,3][i]}" data-a="open-su" data-id="${x.s.id}">${logo(x.s)}<b>${esc(x.s.name)}</b><span class="mut xs">${x.sc} pts</span><div class="blk">${[2,1,3][i]}</div></div>`:'<div></div>').join('')}</div>${(q=>q.items.map((x,i)=>lrow(x,i+4+q.start)).join(''))(pg('lb',L.slice(3),10))}</div>${PGH.lb}`:empty('trophy','No startups here yet','Startups appear once their chapter approves them.')}</div>`};
 
 PG.chapters=()=>{const reg=isReg(me()),u=me(),L=D.chapters.filter(c=>c.status==='active'||reg);
  return `<div class="wrap">${ph('Chapters','SFA chapters across Bicol',`${chActive().length} active chapters`,reg?`<button class="btn" data-a="edit-ch">${ic('plus')}Add chapter</button>`:'')}
- <div class="grid g3">${L.map(c=>{const st=D.startups.filter(s=>s.ch===c.id&&s.status==='active').length,mm=D.users.filter(x=>x.ch===c.id&&x.status==='active').length,off=D.users.filter(x=>x.ch===c.id&&isOff(x));
+ <div class="grid g3">${pg('ch',L,9).items.map(c=>{const st=D.startups.filter(s=>s.ch===c.id&&s.status==='active').length,mm=D.users.filter(x=>x.ch===c.id&&x.status==='active').length,off=D.users.filter(x=>x.ch===c.id&&isOff(x));
  return `<div class="card glow" style="padding:0;overflow:hidden;${c.status==='archived'?'opacity:.6':''}"><div style="height:84px;background:linear-gradient(120deg,${c.color},#0B2A66)"></div><div style="padding:0 20px 20px;margin-top:-30px">${chLogo(c,64)}<h3 style="margin-top:12px">${esc(c.name)}</h3><p class="mut sm">${esc(c.place)}${c.status==='archived'?' · <b>Archived</b>':''}</p><p class="sm" style="margin:10px 0">${esc(c.desc)}</p>
  <div class="chips"><span class="chip">${mm} members</span><span class="chip m">${st} startups</span>${c.chartered?`<span class="chip g">Since ${fd(c.chartered)}</span>`:''}</div>
  <div class="mut xs" style="margin-top:10px">${officersLine(c,off)}</div>
- ${reg||(u&&u.role==='adviser'&&u.ch===c.id)?`<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn xs soft" data-a="edit-ch" data-id="${c.id}">${ic('pencil')}Edit</button>${reg?`<button class="btn xs ghost" data-a="arch-ch" data-id="${c.id}">${c.status==='archived'?'Restore':'Archive'}</button>`:''}</div>`:''}</div></div>`}).join('')}</div></div>`};
+ ${reg||(u&&u.role==='adviser'&&u.ch===c.id)?`<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn xs soft" data-a="edit-ch" data-id="${c.id}">${ic('pencil')}Edit</button>${reg?`<button class="btn xs ghost" data-a="arch-ch" data-id="${c.id}">${c.status==='archived'?'Restore':'Archive'}</button>`:''}</div>`:''}</div></div>`}).join('')}</div>${PGH.ch}</div>`};
 
 PG.posts=()=>{const u=me(),f=S.pf,can=isOff(u)||isReg(u);
  let L=D.posts.filter(p=>yearOf(p.date)===S.year&&(f.type==='all'||p.type===f.type)&&(S.year!==D.activeYear||(f.when==='upcoming'?p.date>=today()||(p.deadline&&p.deadline>=today()):p.date<today())));
  L.sort((a,b)=>(b.pinned-a.pinned)||(f.when==='upcoming'?a.date.localeCompare(b.date):b.date.localeCompare(a.date)));
  return `<div class="wrap">${ph('Happenings','Events & competitions','Competitions, challenges, events and announcements from the Regional Council and every chapter.',can?`<button class="btn" data-a="edit-post">${ic('plus')}New post</button>`:'')}
  <div class="tool"><div class="seg">${['all','Competition','Challenge','Event','Announcement'].map(t=>`<button data-a="pf" data-id="${t}" class="${f.type===t?'on':''}">${t==='all'?'All':t+'s'}</button>`).join('')}</div><div class="seg">${[['upcoming','Upcoming'],['past','Past']].map(([v,l])=>`<button data-a="pw" data-id="${v}" class="${f.when===v?'on':''}">${l}</button>`).join('')}</div></div>
- ${L.length?`<div class="grid g3">${L.map(postCard).join('')}</div>`:empty('cal','Nothing here yet',f.when==='past'?'Past posts will show here.':'New events and competitions will show here.')}</div>`};
+ ${L.length?`<div class="grid g3">${pg('po',L,9).items.map(postCard).join('')}</div>${PGH.po}`:empty('cal','Nothing here yet',f.when==='past'?'Past posts will show here.':'New events and competitions will show here.')}</div>`};
 function postCard(p){const u=me(),d=new Date(p.date+'T00:00'),key=entryKey(u),reg=key&&p.regs.includes(key),comp=p.type==='Competition'||p.type==='Challenge',R=(p.reqs||[]).length,open=!p.deadline||p.deadline>=today();
  const sub=key&&D.subs.find(s=>s.pid===p.id&&s.key===key);
  let st='';if(p.type==='Event'&&u&&p.rsvps.includes(u.id))st='<span class="chip m">Going ✓</span>';if(comp&&reg)st=sub?subChip(sub.status):R?'<span class="chip a">Requirements due</span>':'<span class="chip m">Registered ✓</span>';
@@ -701,8 +725,8 @@ const nextMonth=L=>{const m=L[0]?.month;if(!m)return new Date().toISOString().sl
 
 PG.myapps=()=>{const u=me();if(!u)return noAccess();const L=D.apps.filter(a=>a.uid===u.id).sort((a,b)=>b.at-a.at);
  return `<div class="wrap">${ph('For you','My applications',`You can have up to ${D.settings.maxApps} active applications at a time.`,`<button class="btn" data-go="roles">Find roles</button>`)}
- ${L.length?`<div class="card">${L.map(a=>{const r=D.roles.find(x=>x.id===a.rid),s=SUx(a.sid);const steps=['Submitted','Under review','Interview','Accepted'],i=steps.indexOf(a.status);return `<div class="li" style="flex-wrap:wrap">${logo(s)}<div style="min-width:200px"><b>${esc(r?.title||'Role')} · ${esc(s.name)}</b><span class="mut xs">Applied ${ago(a.at)} · ${esc(CH(s.ch).acr)}</span>
- <div class="steps" style="margin:10px 0 0">${steps.map((x,j)=>`<div class="${a.status==='Declined'||a.status==='Withdrawn'?'':j<i?'dn':j===i?'on':''}"><i>${j<i?'✓':j+1}</i><span class="xs">${x}</span></div>`).join('')}</div></div>${appChip(a.status)}${['Submitted','Under review','Interview'].includes(a.status)?`<button class="btn xs ghost" data-a="withdraw" data-id="${a.id}">Withdraw</button>`:''}</div>`}).join('')}</div>`:empty('inbox','No applications yet','Browse open roles and apply to startups that are recruiting.','<button class="btn" data-go="roles">Browse open roles</button>')}</div>`};
+ ${L.length?`<div class="card">${pg('ma',L,10).items.map(a=>{const r=D.roles.find(x=>x.id===a.rid),s=SUx(a.sid);const steps=['Submitted','Under review','Interview','Accepted'],i=steps.indexOf(a.status);return `<div class="li" style="flex-wrap:wrap">${logo(s)}<div style="min-width:200px"><b>${esc(r?.title||'Role')} · ${esc(s.name)}</b><span class="mut xs">Applied ${ago(a.at)} · ${esc(CH(s.ch).acr)}</span>
+ <div class="steps" style="margin:10px 0 0">${steps.map((x,j)=>`<div class="${a.status==='Declined'||a.status==='Withdrawn'?'':j<i?'dn':j===i?'on':''}"><i>${j<i?'✓':j+1}</i><span class="xs">${x}</span></div>`).join('')}</div></div>${appChip(a.status)}${['Submitted','Under review','Interview'].includes(a.status)?`<button class="btn xs ghost" data-a="withdraw" data-id="${a.id}">Withdraw</button>`:''}</div>`}).join('')}</div>${PGH.ma}`:empty('inbox','No applications yet','Browse open roles and apply to startups that are recruiting.','<button class="btn" data-go="roles">Browse open roles</button>')}</div>`};
 
 PG.profile=()=>{const u=me();if(!u)return noAccess();
  return `<div class="wrap">${ph('Account','My profile','How founders and officers see you.')}<form class="card" data-f="profile" style="max-width:760px"><div style="display:flex;gap:16px;align-items:center;margin-bottom:18px">${av(u,72)}<label class="btn soft sm" style="cursor:pointer">${ic('upload')}Change photo<input type="file" accept="image/*" data-up="photo" hidden></label></div>
@@ -746,7 +770,7 @@ PG.dashboard=()=>{const u=me();if(!(isOff(u)||isReg(u)))return noAccess();const 
 
 PG.approvals=()=>{const u=me();if(!(isOff(u)||isReg(u)))return noAccess();const pu=pendingUsers(),ps=pendingSu();
  return `<div class="wrap">${ph('Manage','Approvals',`${pu.length+ps.length} waiting for review${isReg(u)&&S.scope!=='all'?' in '+esc(CH(S.scope).acr):''}`)}
- <div class="card" style="margin-bottom:18px"><h2>Member registrations</h2>${pu.length?`<div class="tbl"><table class="stack"><thead><tr><th>Applicant</th><th>Chapter</th><th>Requested role</th><th>Course</th><th>Submitted</th><th class="n">Actions</th></tr></thead><tbody>${pu.map(x=>`<tr><td data-l="Applicant"><span class="who">${av(x,36)}<span>${esc(x.name)}<small>${esc(x.email)}</small></span></span></td><td data-l="Chapter">${chip(x.ch)}</td><td data-l="Role">${ROLE[x.role]}${x.renewal?' <span class="chip v">Renewal</span>':''}</td><td data-l="Course">${esc(x.course)} ${esc(x.year)}</td><td data-l="Submitted" class="mut">${ago(x.joined)}</td><td class="n"><div class="racts"><button class="btn xs mint" data-a="ap-user" data-id="${x.id}">Approve</button><button class="btn xs ghost" data-a="dec-user" data-id="${x.id}">Decline</button></div></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">No member registrations waiting.</p>'}</div>
+ <div class="card" style="margin-bottom:18px"><h2>Member registrations</h2>${pu.length?`<div class="tbl"><table class="stack"><thead><tr><th>Applicant</th><th>Chapter</th><th>Requested role</th><th>Course</th><th>Submitted</th><th class="n">Actions</th></tr></thead><tbody>${pg('ap',pu,10).items.map(x=>`<tr><td data-l="Applicant"><span class="who">${av(x,36)}<span>${esc(x.name)}<small>${esc(x.email)}</small></span></span></td><td data-l="Chapter">${chip(x.ch)}</td><td data-l="Role">${ROLE[x.role]}${x.renewal?' <span class="chip v">Renewal</span>':''}</td><td data-l="Course">${esc(x.course)} ${esc(x.year)}</td><td data-l="Submitted" class="mut">${ago(x.joined)}</td><td class="n"><div class="racts"><button class="btn xs mint" data-a="ap-user" data-id="${x.id}">Approve</button><button class="btn xs ghost" data-a="dec-user" data-id="${x.id}">Decline</button></div></td></tr>`).join('')}</tbody></table></div>${PGH.ap}`:'<p class="mut">No member registrations waiting.</p>'}</div>
  <div class="card"><h2>Startup registrations</h2>${ps.length?ps.map(s=>`<div class="li" style="align-items:flex-start;flex-wrap:wrap">${logo(s)}<div style="min-width:220px"><b>${esc(s.name)}</b><span class="mut sm">${esc(s.tagline)}</span><div class="chips" style="margin-top:6px">${chip(s.ch)}<span class="chip g">${s.ind}</span><span class="chip g">${s.stage}</span></div><p class="sm" style="margin-top:8px">${esc(s.desc)}</p><span class="mut xs">Founder: ${esc(U(s.founder)?.name)}</span></div><div class="racts"><button class="btn xs mint" data-a="ap-su" data-id="${s.id}">Approve</button><button class="btn xs ghost" data-a="dec-su" data-id="${s.id}">Decline</button></div></div>`).join(''):'<p class="mut">No startup registrations waiting.</p>'}</div></div>`};
 
 PG.users=()=>{const u=me();if(!(isOff(u)||isReg(u)))return noAccess();
@@ -755,13 +779,13 @@ PG.users=()=>{const u=me();if(!(isOff(u)||isReg(u)))return noAccess();
  ${sel('ufrole',[['all','All roles'],...Object.entries(ROLE)],S.uf.role,'fsel','data-ufs="role" aria-label="Role"')}${isReg(u)?sel('ufch',[['all','All chapters'],...chActive().map(c=>[c.id,c.acr])],S.uf.ch,'fsel','data-ufs="ch" aria-label="Chapter"'):''}${sel('ufst',[['all','Any status'],['active','Active'],['pending','Pending'],['suspended','Suspended']],S.uf.status,'fsel','data-ufs="status" aria-label="Status"')}</div><div id="ures"></div></div>`};
 function usersList(){const u=me(),f=S.uf,q=f.q.toLowerCase();return D.users.filter(x=>(isReg(u)||x.ch===u.ch)&&(f.role==='all'||x.role===f.role)&&(f.ch==='all'||x.ch===f.ch)&&(f.status==='all'||x.status===f.status)&&(!q||[x.name,x.email,...x.skills].join(' ').toLowerCase().includes(q)))}
 function renderUsers(){const u=me(),L=usersList();
- $('#ures').innerHTML=`<div class="active"><b>${L.length} ${L.length===1?'person':'people'}</b></div><div class="card"><div class="tbl"><table class="stack"><thead><tr><th>Name</th><th>Chapter</th><th>Role</th><th>Startup</th><th>Status</th><th class="n">Actions</th></tr></thead><tbody>${L.map(x=>`<tr><td data-l="Name"><span class="who">${av(x,36)}<span>${esc(x.name)}<small>${esc(x.email)}</small></span></span></td><td data-l="Chapter">${x.ch?chip(x.ch):'<span class="chip v">Regional</span>'}</td><td data-l="Role">${ROLE[x.role]}</td><td data-l="Startup">${x.sid?esc(SUx(x.sid)?.name):'<span class="mut">—</span>'}</td><td data-l="Status"><span class="chip ${x.status==='active'?'m':x.status==='pending'?'a':'c'}">${x.status}</span></td><td class="n">${x.id!==u.id&&(isReg(u)||!isReg(x))?`<div class="racts"><button class="btn xs soft" data-a="edit-user" data-id="${x.id}">Manage</button></div>`:''}</td></tr>`).join('')}</tbody></table></div></div>`}
+ $('#ures').innerHTML=`<div class="active"><b>${L.length} ${L.length===1?'person':'people'}</b></div><div class="card"><div class="tbl"><table class="stack"><thead><tr><th>Name</th><th>Chapter</th><th>Role</th><th>Startup</th><th>Status</th><th class="n">Actions</th></tr></thead><tbody>${pg('us',L,15).items.map(x=>`<tr><td data-l="Name"><span class="who">${av(x,36)}<span>${esc(x.name)}<small>${esc(x.email)}</small></span></span></td><td data-l="Chapter">${x.ch?chip(x.ch):'<span class="chip v">Regional</span>'}</td><td data-l="Role">${ROLE[x.role]}</td><td data-l="Startup">${x.sid?esc(SUx(x.sid)?.name):'<span class="mut">—</span>'}</td><td data-l="Status"><span class="chip ${x.status==='active'?'m':x.status==='pending'?'a':'c'}">${x.status}</span></td><td class="n">${x.id!==u.id&&(isReg(u)||!isReg(x))?`<div class="racts"><button class="btn xs soft" data-a="edit-user" data-id="${x.id}">Manage</button></div>`:''}</td></tr>`).join('')}</tbody></table></div></div>${PGH.us}`}
 
 PG.verify=()=>{const u=me();if(!(isOff(u)||isReg(u)))return noAccess();const L=pendingTr(),done=D.traction.filter(t=>t.status!=='pending'&&t.by&&inScope(SUx(t.sid)?.ch)).slice(-5).reverse();
  return `<div class="wrap">${ph('Manage','Traction verification','Check each startup’s proof before its numbers count on the leaderboard.')}
- ${L.length?`<div class="grid g2">${L.map(t=>{const s=SUx(t.sid);return `<div class="card"><div class="who" style="margin-bottom:12px">${logo(s)}<span>${esc(s.name)}<small>${monthName(t.month)} · ${esc(CH(s.ch).acr)}</small></span></div>
+ ${L.length?`<div class="grid g2">${pg('vf',L,8).items.map(t=>{const s=SUx(t.sid);return `<div class="card"><div class="who" style="margin-bottom:12px">${logo(s)}<span>${esc(s.name)}<small>${monthName(t.month)} · ${esc(CH(s.ch).acr)}</small></span></div>
  <div class="grid g3" style="gap:10px;margin-bottom:12px">${METRICS.filter(m=>m[3]!=='auto').map(([k,l,,f])=>`<div><span class="mut xs">${l}</span><div style="font-weight:700">${f==='peso'?peso(t[k]):num(t[k])}</div></div>`).join('')}</div>
- <p class="sm" style="background:var(--ice);border-radius:12px;padding:10px 12px"><b>Proof:</b> ${esc(t.proof)}</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm mint" data-a="verify" data-id="${t.id}">${ic('check')}Verify</button><button class="btn sm ghost" data-a="return-tr" data-id="${t.id}">Return with note</button></div></div>`}).join('')}</div>`:empty('shield','All updates verified','New monthly updates from your startups will appear here.','','c-mint')}
+ <p class="sm" style="background:var(--ice);border-radius:12px;padding:10px 12px"><b>Proof:</b> ${esc(t.proof)}</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm mint" data-a="verify" data-id="${t.id}">${ic('check')}Verify</button><button class="btn sm ghost" data-a="return-tr" data-id="${t.id}">Return with note</button></div></div>`}).join('')}</div>${PGH.vf}`:empty('shield','All updates verified','New monthly updates from your startups will appear here.','','c-mint')}
  ${done.length?`<div class="card" style="margin-top:18px"><h2>Recently reviewed</h2>${done.map(t=>`<div class="li"><div><b>${esc(SUx(t.sid)?.name)} · ${monthName(t.month)}</b><span class="mut xs">${t.status} by ${esc(U(t.by)?.name||'—')}</span></div></div>`).join('')}</div>`:''}</div>`};
 
 PG.reports=()=>{const u=me();if(!(isOff(u)||isReg(u)))return noAccess();const sc=scopeCh(),chs=sc==='all'?chActive():[CH(sc)];
@@ -777,13 +801,13 @@ PG.weights=()=>{if(!isReg(me()))return noAccess();const tw=METRICS.reduce((a,[k]
  return `<div class="wrap">${ph('Admin','Leaderboard weights','Turn metrics on or off and decide how much each one counts. Scores update instantly for everyone.')}
  <div class="split"><div class="card">${METRICS.map(([k,l,cap,f])=>`<div class="li" style="flex-wrap:wrap"><button class="sw ${D.off[k]?'':'on'}" data-a="w-tog" data-id="${k}" role="switch" aria-checked="${!D.off[k]}" aria-label="${l}"></button><div style="min-width:180px"><b>${l}</b><span class="mut xs">Full marks at ${f==='peso'?peso(cap):cap}${f==='auto'?' · filled in automatically':''}</span></div><input type="range" min="0" max="30" value="${D.weights[k]}" data-w="${k}" style="flex:1;min-width:120px;accent-color:#1F6FE5" ${D.off[k]?'disabled':''} aria-label="${l} weight"><b style="width:3.2em;text-align:right">${D.off[k]?'off':Math.round(D.weights[k]/tw*100)+'%'}</b></div>`).join('')}</div>
  <div class="card"><h2>Live preview</h2>${ranked('all').slice(0,6).map((x,i)=>lrow(x,i+1)).join('')}</div></div></div>`};
-PG.audit=()=>{if(!isReg(me()))return noAccess();return `<div class="wrap">${ph('Admin','Audit log','Every approval, role change, removal and settings change.')}<div class="card">${D.audit.slice(0,80).map(a=>`<div class="li">${av(U(a.by),34)}<div><b style="font-weight:600">${esc(a.act)}</b><span class="mut xs">${esc(U(a.by)?.name||'System')} · ${fd(a.at)} · ${ago(a.at)}</span></div></div>`).join('')||'<p class="mut">No entries.</p>'}</div></div>`};
+PG.audit=()=>{if(!isReg(me()))return noAccess();return `<div class="wrap">${ph('Admin','Audit log','Every approval, role change, removal and settings change.')}<div class="card">${pg('au',D.audit,20).items.map(a=>`<div class="li">${av(U(a.by),34)}<div><b style="font-weight:600">${esc(a.act)}</b><span class="mut xs">${esc(U(a.by)?.name||'System')} · ${fd(a.at)} · ${ago(a.at)}</span></div></div>`).join('')||'<p class="mut">No entries.</p>'}</div>${PGH.au}</div>`};
 PG.settings=()=>{const u=me();if(!isReg(u))return noAccess();return `<div class="wrap">${ph('Admin','System settings','Region-wide rules for Founders Nook.')}<form class="card" data-f="settings" style="max-width:640px">${fld('Maximum active applications per student',inp('maxApps',D.settings.maxApps,'number','min="1" max="10"'))}<label class="chk"><input type="checkbox" name="crossChapter" ${D.settings.crossChapter?'checked':''}> Allow students to join startups from other chapters</label><button class="btn">Save settings</button></form></div>`};
-PG.notifs=()=>{const u=me();if(!u)return noAccess();const L=myNotifs();return `<div class="wrap">${ph('Account','Notifications','',L.some(n=>!isRead(n))?`<button class="btn soft" data-a="read-all">Mark all as read</button>`:'')}<div class="card">${L.map(nLi).join('')||'<p class="mut">You’re all caught up.</p>'}</div></div>`};
+PG.notifs=()=>{const u=me();if(!u)return noAccess();const L=myNotifs();return `<div class="wrap">${ph('Account','Notifications','',L.some(n=>!isRead(n))?`<button class="btn soft" data-a="read-all">Mark all as read</button>`:'')}<div class="card">${pg('nt',L,15).items.map(nLi).join('')||'<p class="mut">You’re all caught up.</p>'}</div>${PGH.nt}</div>`};
 
 /* ================= render ================= */
 function render(){document.documentElement.dataset.theme=theme;deriveSid();if(!D.years.some(y=>y.id===S.year))S.year=D.activeYear;renderBar();const fn=PG[S.p]||PG.home;$('#view').innerHTML=fn()+footer();
- if(S.p==='startups')renderSu();if(S.p==='roles')renderRoles();if(S.p==='users'&&$('#ures'))renderUsers();
+ ensureMids();if(S.p==='startups')renderSu();if(S.p==='members-dir')renderMem();if(S.p==='idcards')renderIds();hydrateCards();if(S.p==='roles')renderRoles();if(S.p==='users'&&$('#ures'))renderUsers();
  heroNet();glow()}
 const footer=()=>`<footer><div class="w"><div><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">${LOGO(36)}<b style="font:800 18px Poppins;color:#fff">Founders Nook</b></div><p class="sm">The home of the Startup Founders Association – Bicol Region. Chapters at ${chActive().map(c=>esc(c.acr)).join(', ')}.</p></div>
  <div><h4>Explore</h4><a data-go="startups">Startups</a><a data-go="roles">Open roles</a><a data-go="leaderboard">Leaderboard</a><a data-go="chapters">Chapters</a></div>
@@ -805,7 +829,7 @@ const createItems=()=>{const u=me(),s=mySu(u),L=[];if(!active(u))return L;
  if(!u.sid)L.push(['go:newsu','Register a startup','rocket','c-mint'],['go:roles','Apply to an open role','brief','c-blue']);
  L.push(['go:posts','RSVP to an event','cal','c-coral']);return L};
 const menuHtml=()=>{const u=me();return `<div class="ntf">${av(u,42)}<div><p style="font-weight:700">${esc(u.name)}</p><span class="mut xs">${ROLE[u.role]}${u.ch?' · '+esc(CH(u.ch).acr):''}</span></div></div>
- <button class="pi" data-go="profile"><span class="ico c-violet">${ic('user')}</span><div><b>My profile</b></div></button><button class="pi" data-go="notifs"><span class="ico c-blue">${ic('bell')}</span><div><b>Notifications</b></div></button>
+ <button class="pi" data-go="myid"><span class="ico c-mint">${ic('shield')}</span><div><b>My membership ID</b><span>${esc(u.mid||'Issued after approval')}</span></div></button><button class="pi" data-go="profile"><span class="ico c-violet">${ic('user')}</span><div><b>My profile</b></div></button><button class="pi" data-go="notifs"><span class="ico c-blue">${ic('bell')}</span><div><b>Notifications</b></div></button>
  <button class="pi" data-a="theme"><span class="ico c-amber">${ic(theme==='dark'?'sun':'moon')}</span><div><b>${theme==='dark'?'Light':'Dark'} mode</b></div></button><button class="pi" data-a="logout"><span class="ico c-coral">${ic('out')}</span><div><b>Log out</b></div></button>`};
 
 let PI=[],PS=0;
@@ -863,9 +887,9 @@ const A={
  drawer:()=>{const u=me();sheet(`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font:800 18px Poppins">Menu</b><button class="ibtn" data-a="close" aria-label="Close">${ic('x')}</button></div><button class="search" data-a="palette" style="width:100%;margin-top:12px;display:flex">${ic('search')}<span style="display:block">Search…</span></button><select class="fsel" id="ySel2" style="width:100%;margin-top:10px" aria-label="School year">${yOpts()}</select>${navGroups().map(g=>`<h4>${g.l}</h4>${g.items.map(x=>`<button class="pi ${S.p===x[0]?'on':''}" data-go="${x[0]}" ${x[6]?`data-id="${x[6]}"`:''}><span class="ico ${x[4]}">${ic(x[3])}</span><div><b>${x[1]}</b></div>${x[5]?`<i class="n">${x[5]}</i>`:''}</button>`).join('')}`).join('')}<h4>Account</h4>${u?menuHtml():`<button class="pi" data-a="login"><span class="ico c-blue">${ic('login')}</span><div><b>Log in</b></div></button><button class="pi" data-go="join"><span class="ico c-mint">${ic('plus')}</span><div><b>Join SFA</b></div></button>`}`)},
  'open-su':id=>go('startup',id),
  tab:id=>{S.tab=id;render()},
- rmf:id=>{const f=S.f;if(id==='all')S.f={q:'',rec:'all',ch:new Set(),stage:'all',ind:'all',sort:f.sort};else if(id.startsWith('ch:'))f.ch.delete(id.slice(3));else f[id]=id==='q'?'':'all';render()},
- lb:id=>{S.lb=id;render()},
- pf:id=>{S.pf.type=id;render()},pw:id=>{S.pf.when=id;render()},
+ rmf:id=>{const f=S.f;S.pg.su=1;if(id==='all')S.f={q:'',rec:'all',ch:new Set(),stage:'all',ind:'all',sort:f.sort};else if(id.startsWith('ch:'))f.ch.delete(id.slice(3));else f[id]=id==='q'?'':'all';render()},
+ lb:id=>{S.lb=id;S.pg.lb=1;render()},
+ pf:id=>{S.pf.type=id;S.pg.po=1;render()},pw:id=>{S.pf.when=id;S.pg.po=1;render()},
  apply:(id,t)=>applyModal(id,t.dataset.r),
  'edit-role':(id,t)=>roleModal(id,t.dataset.sid),
  'del-role':id=>confirmBox('Delete this role?','Applicants for this role will keep their application history.','Delete',()=>{D.roles=D.roles.filter(r=>r.id!==id);toast('Role deleted')},1),
@@ -960,7 +984,7 @@ function emptyD(){const y=curYear();return {v:3,settings:{maxApps:3,crossChapter
 const yLabel=id=>'S.Y. '+String(id||'').replace('-','–');
 const yearOf=d=>{if(!d)return null;const x=String(d),s=x.length===7?x+'-15':x.slice(0,10);const y=(D.years||[]).find(y=>s>=y.start&&s<=y.end);return y?y.id:null};
 const yearOfTs=t=>yearOf(new Date(t).toISOString().slice(0,10));
-const yOpts=()=>[...D.years].sort((a,b)=>b.id.localeCompare(a.id)).map(y=>`<option value="${esc(y.id)}" ${S.year===y.id?'selected':''}>${yLabel(y.id)}${y.id===D.activeYear?' · current':''}</option>`).join('');
+const yOpts=sh=>[...D.years].sort((a,b)=>b.id.localeCompare(a.id)).map(y=>{const[a,b]=String(y.id).split('-');return `<option value="${esc(y.id)}" ${S.year===y.id?'selected':''}>${sh?`S.Y. ${a}–${String(b||'').slice(2)}${y.id===D.activeYear?' ●':''}`:yLabel(y.id)+(y.id===D.activeYear?' · current':'')}</option>`}).join('');
 const PREVM=()=>{const ms=[...new Set(D.traction.filter(t=>t.status==='verified'&&yearOf(t.month)===S.year).map(t=>t.month))].sort();return ms.length>1?ms[ms.length-2]:null};
 const nextYearId=()=>{const m=Math.max(...D.years.map(y=>+String(y.id).slice(0,4)));return `${m+1}-${m+2}`};
 let READ=new Set();try{READ=new Set(JSON.parse(localStorage.getItem(KEY+'-read')||'[]'))}catch(e){}
@@ -975,6 +999,16 @@ const fsize=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' K
 const safeName=n=>String(n).replace(/[^\w.-]/g,'_').slice(-80);
 const safeLink=v=>/^https:\/\//.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v);
 Object.assign(TITLES,{post:'Event details',years:'School years',data:'Data management'});
+
+/* ================= pagination & top bar fit ================= */
+S.pg={};S.pp={};const PGH={};
+function pg(key,list,per){const pp=S.pp[key]||per,n=Math.max(1,Math.ceil(list.length/pp)),p=Math.min(Math.max(1,S.pg[key]||1),n);S.pg[key]=p;const start=(p-1)*pp;
+ PGH[key]=list.length<=per&&pp===per?'':pagerHtml(key,p,n,list.length,pp,per,start);return {items:list.slice(start,start+pp),start}}
+function pagerHtml(key,p,n,total,pp,per,start){const nums=[];for(let i=1;i<=n;i++){if(i===1||i===n||Math.abs(i-p)<=1)nums.push(i);else if(nums[nums.length-1]!=='…')nums.push('…')}
+ return `<nav class="pager" data-k="${key}" aria-label="Pages"><span class="mut sm">Showing <b>${start+1}–${Math.min(total,start+pp)}</b> of <b>${total}</b></span><div class="pgs"><button class="pgb" data-a="pg" data-id="${key}" data-v="${p-1}" ${p<=1?'disabled':''} aria-label="Previous page">${ic('left')}</button>${nums.map(x=>x==='…'?'<span class="pge">…</span>':`<button class="pgb ${x===p?'on':''}" data-a="pg" data-id="${key}" data-v="${x}" ${x===p?'aria-current="page"':''} aria-label="Page ${x}">${x}</button>`).join('')}<button class="pgb" data-a="pg" data-id="${key}" data-v="${p+1}" ${p>=n?'disabled':''} aria-label="Next page">${ic('arrow')}</button></div><label class="mut sm">Per page<select class="fsel pps" data-pp="${key}">${[per,per*2,per*4].map(v=>`<option ${v===pp?'selected':''}>${v}</option>`).join('')}</select></label></nav>`}
+function rer(k){if(k==='su')renderSu();else if(k==='ro')renderRoles();else if(k==='us')renderUsers();else render();const pgr=$(`.pager[data-k="${k}"]`),top=pgr&&pgr.previousElementSibling;if(top)top.scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
+A.pg=(id,t)=>{S.pg[id]=+t.dataset.v;rer(id)};
+function fitBar(){const b=$('#barIn');if(!b)return;b.classList.remove('snug','tight');if(innerWidth<981)return;if(b.scrollWidth>b.clientWidth+1)b.classList.add('snug');if(b.scrollWidth>b.clientWidth+1)b.classList.add('tight')}
 
 /* ================= post details & submissions ================= */
 const canEditPost=(u,p)=>isReg(u)||(isOff(u)&&(p.scope===u.ch||p.by===u.id));
@@ -1000,8 +1034,8 @@ PG.post=()=>{const p=D.posts.find(x=>x.id===S.id);if(!p)return notFound();const 
  const rows=[['cal','Date',fd(p.date)],p.deadline&&['clock','Registration deadline',fd(p.deadline)+(left>=0?` · ${left} day${left===1?'':'s'} left`:' · closed')],p.venue&&['map','Venue',esc(p.venue)],p.type!=='Announcement'&&['users',p.type==='Event'?'Going':'Registered',`${p.type==='Event'?p.rsvps.length:p.regs.length}${p.slots?' of '+p.slots+' slots':''}`],['mega','Posted by',esc(U(p.by)?.name||'Regional Council')+' · '+(p.scope==='regional'?'Regional':esc(CH(p.scope).acr))]].filter(Boolean);
  let mgmt='';
  if(mine&&comp){const E=p.regs.map(k=>({k,s:D.subs.find(x=>x.pid===p.id&&x.key===k)}));
-  mgmt=`<div class="card" style="margin-top:18px"><h2>Entries & submissions (${E.length}) <span class="lk" data-a="copy-entries" data-id="${p.id}">Copy CSV</span></h2>${E.length?`<div class="tbl"><table class="stack"><thead><tr><th>Entrant</th><th>Submitted</th><th>Required items</th><th>Status</th><th class="n">Actions</th></tr></thead><tbody>${E.map(({k,s})=>{const e=entrant(k),[a,b]=reqDone(p,s);
-  return `<tr><td data-l="Entrant"><span class="who">${e.el}<span>${esc(e.n)}<small>${e.t}</small></span></span></td><td data-l="Submitted" class="mut">${s?ago(s.at):'—'}</td><td data-l="Required">${R.length?`<b style="color:${a===b?'var(--mint)':'var(--amber)'}">${a} of ${b}</b>`:'—'}</td><td data-l="Status">${s?subChip(s.status):R.length?'<span class="chip g">Not submitted</span>':'<span class="chip m">Registered</span>'}</td><td class="n"><div class="racts">${s?`<button class="btn xs soft" data-a="view-sub" data-id="${s.id}">View</button>${s.status!=='Complete'?`<button class="btn xs mint" data-a="sub-ok" data-id="${s.id}">Mark complete</button>`:''}${s.status!=='Needs revision'?`<button class="btn xs ghost" data-a="sub-rev" data-id="${s.id}">Needs revision</button>`:''}`:''}</div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">No entries yet.</p>'}</div>`}
+  mgmt=`<div class="card" style="margin-top:18px"><h2>Entries & submissions (${E.length}) <span class="lk" data-a="copy-entries" data-id="${p.id}">Copy CSV</span></h2>${E.length?`<div class="tbl"><table class="stack"><thead><tr><th>Entrant</th><th>Submitted</th><th>Required items</th><th>Status</th><th class="n">Actions</th></tr></thead><tbody>${pg('en',E,10).items.map(({k,s})=>{const e=entrant(k),[a,b]=reqDone(p,s);
+  return `<tr><td data-l="Entrant"><span class="who">${e.el}<span>${esc(e.n)}<small>${e.t}</small></span></span></td><td data-l="Submitted" class="mut">${s?ago(s.at):'—'}</td><td data-l="Required">${R.length?`<b style="color:${a===b?'var(--mint)':'var(--amber)'}">${a} of ${b}</b>`:'—'}</td><td data-l="Status">${s?subChip(s.status):R.length?'<span class="chip g">Not submitted</span>':'<span class="chip m">Registered</span>'}</td><td class="n"><div class="racts">${s?`<button class="btn xs soft" data-a="view-sub" data-id="${s.id}">View</button>${s.status!=='Complete'?`<button class="btn xs mint" data-a="sub-ok" data-id="${s.id}">Mark complete</button>`:''}${s.status!=='Needs revision'?`<button class="btn xs ghost" data-a="sub-rev" data-id="${s.id}">Needs revision</button>`:''}`:''}</div></td></tr>`}).join('')}</tbody></table></div>${PGH.en}`:'<p class="mut">No entries yet.</p>'}</div>`}
  if(mine&&p.type==='Event')mgmt=`<div class="card" style="margin-top:18px"><h2>Attendees (${p.rsvps.length}) <span class="lk" data-a="copy-entries" data-id="${p.id}">Copy CSV</span></h2>${p.rsvps.map(id=>{const x=U(id);return x?`<div class="li">${av(x,36)}<div><b>${esc(x.name)}</b><span class="mut xs">${esc(CH(x.ch).acr)} · ${ROLE[x.role]}</span></div></div>`:''}).join('')||'<p class="mut">No RSVPs yet.</p>'}</div>`;
  return `<div class="wrap"><div style="margin-bottom:12px"><button class="btn xs soft" data-go="posts">← Events & competitions</button></div>
  <div class="card post" style="padding:0;margin-bottom:18px;cursor:auto;transform:none"><div class="pc ${p.type}" style="height:auto;min-height:190px;padding:26px;align-items:flex-end;gap:16px"><div><div class="chips"><span class="chip">${p.type}</span>${p.pinned?'<span class="chip">Pinned</span>':''}${p.priority==='Urgent'?'<span class="chip">Urgent</span>':''}</div><h1 style="color:#fff;margin-top:12px">${esc(p.title)}</h1><div style="margin-top:6px;font-weight:600;opacity:.92">${p.scope==='regional'?'Regional · all chapters':esc(CH(p.scope).name)}</div></div><div style="text-align:right;flex:none"><div style="font:800 52px/1 Poppins,system-ui,sans-serif">${d.getDate()}</div><div style="font-weight:700">${MON[d.getMonth()].toUpperCase()} ${d.getFullYear()}</div></div></div></div>
@@ -1135,6 +1169,127 @@ Object.assign(F,{
 function createProfile(w){const id=MEID;if(U(id))return;D.users.push({id,name:w.name,email:w.email,ch:w.ch||chActive()[0]?.id||null,role:w.role||'seeker',status:'pending',course:w.course||'',year:w.year||'',skills:String(w.skills||'').split(',').map(s=>s.trim()).filter(Boolean),open:true,photo:'',joined:Date.now(),sid:null,sidno:w.sidno||'',phone:w.phone||''});
  notifyOfficers(w.ch,`New member registration: ${w.name}`,'user');save()}
 
+/* ================= membership IDs ================= */
+Object.assign(TITLES,{myid:'My membership ID','members-dir':'Membership directory',idcards:'Membership ID cards'});
+const MSTAT={Active:'m','For renewal':'a','Renewal pending':'a',Pending:'a',Suspended:'c',Member:'m','Not a member':'g'};
+function memStat(u,y=S.year){if(!u)return 'Not a member';const h=(u.mem||[]).filter(m=>m.y===y);
+ if(y===D.activeYear){if(u.status==='suspended')return 'Suspended';if(u.status==='pending')return u.renewal?'Renewal pending':'Pending';if(u.status==='renewal')return 'For renewal';
+  return h.length&&h[h.length-1].ev!=='Suspended'?'Active':u.status==='active'&&!REMOTE&&!h.length?'Active':h.length?'Suspended':'Not a member'}
+ return h.length?(h[h.length-1].ev==='Suspended'?'Suspended':'Member'):'Not a member'}
+const memChip=(u,y)=>{const s=memStat(u,y);return `<span class="chip ${MSTAT[s]||'g'}">${s==='Active'||s==='Member'?ic('check'):''}${s}</span>`};
+const yEnd=y=>{const r=D.years.find(x=>x.id===y);return r?r.end:''};
+function nextMid(u){const acr=(u.ch?CH(u.ch).acr:'RC').toUpperCase().replace(/[^A-Z0-9]/g,''),yy=String(D.activeYear).slice(2,4),pre=`SFA-${acr}-${yy}-`;
+ const n=D.users.map(x=>x.mid||'').filter(m=>m.startsWith(pre)).map(m=>+m.slice(pre.length)||0);return pre+String((n.length?Math.max(...n):0)+1).padStart(4,'0')}
+function grantMem(u,ev){if(!u)return;if(!u.mid)u.mid=nextMid(u);u.mem=u.mem||[];const cur=u.mem.filter(m=>m.y===D.activeYear);if(cur.length&&cur[cur.length-1].ev!=='Suspended')return;u.mem.push({y:D.activeYear,ev,at:Date.now(),by:MEID})}
+function memEvent(u,ev){if(!u)return;u.mem=u.mem||[];u.mem.push({y:D.activeYear,ev,at:Date.now(),by:MEID})}
+const missingIds=()=>D.users.filter(u=>u.status==='active'&&(!u.mid||!(u.mem||[]).some(m=>m.y===D.activeYear)));
+function ensureMids(){if(REMOTE)return;let ch=false;const prev=D.years.filter(y=>y.id<D.activeYear).sort((a,b)=>b.id.localeCompare(a.id))[0];
+ D.users.filter(u=>u.status==='active'||u.status==='renewal').forEach(u=>{if(u.mid)return;ch=true;u.mem=[];
+  if(prev&&u.joined<new Date(D.years.find(y=>y.id===D.activeYear).start).getTime())u.mem.push({y:prev.id,ev:'Joined',at:u.joined,by:null});
+  if(u.status==='active')u.mem.push({y:D.activeYear,ev:u.mem.length?'Renewed':'Joined',at:Math.max(u.joined,new Date(D.years.find(y=>y.id===D.activeYear).start).getTime()),by:null});
+  u.mid=nextMid(u)});if(ch)save()}
+const verifyUrl=u=>location.href.split('#')[0]+'#id-'+encodeURIComponent(u.mid||'');
+const memHistory=u=>{const L=[...(u.mem||[])].sort((a,b)=>b.at-a.at);return L.length?`<ul class="tl">${L.map(m=>`<li><b style="font-size:14.5px">${esc(m.ev)} · ${yLabel(m.y)}</b><div class="mut xs">${fd(m.at)}${m.by&&U(m.by)?' · by '+esc(U(m.by).name):''}</div></li>`).join('')}</ul>`:'<p class="mut">No membership history yet.</p>'};
+
+/* --- card drawing (canvas, 1012×638 ≈ ID-1 card at 300 dpi) --- */
+const CARD_CACHE=new Map();let libsP=null;
+function loadLibs(){if(!libsP)libsP=Promise.allSettled([window.QRCode?1:loadScript('https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'),window.jspdf?1:loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]);return libsP}
+function qrCanvas(text){if(!window.QRCode)return null;const d=document.createElement('div');try{new QRCode(d,{text,width:220,height:220,colorDark:'#0B2A66',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){return null}return d.querySelector('canvas')}
+const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function fitText(x,t,max,size,weight,fam){let s=size;do{x.font=`${weight} ${s}px ${fam}`;if(x.measureText(t).width<=max)break;s-=2}while(s>14);return s}
+async function drawCard(u,y=S.year){await loadLibs();try{await document.fonts.ready}catch(e){}
+ const W=1012,H=638,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ch=u.ch?CH(u.ch):null,st=memStat(u,y),P="Poppins, 'Plus Jakarta Sans', Arial, sans-serif",J="'Plus Jakarta Sans', Arial, sans-serif";
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#071638');g.addColorStop(.6,'#0B2A66');g.addColorStop(1,'#1F6FE5');rr(x,0,0,W,H,36);x.save();x.clip();x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.arc(W-60,40,230,0,7);x.fill();x.beginPath();x.arc(120,H+40,200,0,7);x.fill();
+ x.strokeStyle='rgba(159,211,255,.18)';x.lineWidth=2;[[60,560,300,470],[300,470,520,590],[520,590,700,500],[700,500,980,560]].forEach(([a,b,c2,d])=>{x.beginPath();x.moveTo(a,b);x.lineTo(c2,d);x.stroke()});
+ x.fillStyle=ch?ch.color:'#22C99A';x.fillRect(0,0,16,H);
+ // brand
+ rr(x,44,40,64,64,18);const lg=x.createLinearGradient(44,40,108,104);lg.addColorStop(0,'#1F6FE5');lg.addColorStop(1,'#4FA3FF');x.fillStyle=lg;x.fill();
+ x.strokeStyle='#fff';x.lineWidth=6;x.lineCap='round';x.beginPath();x.moveTo(62,92);x.lineTo(62,70);x.arc(76,70,14,Math.PI,0);x.lineTo(90,92);x.stroke();x.fillStyle='#22C99A';x.beginPath();x.arc(76,75,5.5,0,7);x.fill();
+ x.fillStyle='#fff';x.font=`800 30px ${P}`;x.fillText('FOUNDERS NOOK',124,72);x.fillStyle='#9FD3FF';x.font=`600 17px ${J}`;x.fillText('Startup Founders Association · Bicol Region',124,98);
+ // year pill
+ const yl=yLabel(y);x.font=`700 20px ${J}`;const yw=x.measureText(yl).width+36;rr(x,W-44-yw,46,yw,44,22);x.fillStyle='rgba(255,255,255,.14)';x.fill();x.fillStyle='#fff';x.fillText(yl,W-44-yw+18,75);
+ // avatar
+ const ax=60,ay=170,as=200;x.save();x.beginPath();x.arc(ax+as/2,ay+as/2,as/2,0,7);x.closePath();x.clip();const img=await loadImg(u.photo);
+ if(img){const k=Math.max(as/img.width,as/img.height);x.drawImage(img,ax+(as-img.width*k)/2,ay+(as-img.height*k)/2,img.width*k,img.height*k)}else{x.fillStyle=`hsl(${hue(u.name)} 58% 48%)`;x.fillRect(ax,ay,as,as);x.fillStyle='#fff';x.font=`800 76px ${P}`;x.textAlign='center';x.fillText(ini(u.name),ax+as/2,ay+as/2+27);x.textAlign='left'}
+ x.restore();x.strokeStyle='#fff';x.lineWidth=7;x.beginPath();x.arc(ax+as/2,ay+as/2,as/2+2,0,7);x.stroke();
+ // text block
+ const tx=300,maxW=410;const ns=fitText(x,u.name,maxW,44,800,P);x.fillStyle='#fff';x.fillText(u.name,tx,212);
+ x.fillStyle='#9FD3FF';x.font=`700 22px ${J}`;x.fillText(ROLE[u.role]||'Member',tx,252);
+ if(ch){x.fillStyle=ch.color;x.beginPath();x.arc(tx+8,283,8,0,7);x.fill();}x.fillStyle='#D5E2F7';fitText(x,ch?ch.name:'SFA Bicol Regional Council',maxW-24,20,600,J);x.fillText(ch?ch.name:'SFA Bicol Regional Council',tx+(ch?24:0),290);
+ x.fillStyle='rgba(213,226,247,.75)';x.font=`700 15px ${J}`;x.fillText('MEMBER NO.',tx,346);x.fillStyle='#fff';x.font=`800 34px ${P}`;x.fillText(u.mid||'—',tx,386);
+ const sc={Active:['#12B886','#fff'],Member:['#12B886','#fff'],'For renewal':['#F2A01C','#1b1300'],'Renewal pending':['#F2A01C','#1b1300'],Pending:['#F2A01C','#1b1300'],Suspended:['#FF5A3C','#fff']}[st]||['#5E6E86','#fff'];
+ x.font=`800 20px ${J}`;const label=(st==='Active'||st==='Member'?'✓ ':'')+st.toUpperCase(),sw=x.measureText(label).width+40;rr(x,tx,412,sw,46,23);x.fillStyle=sc[0];x.fill();x.fillStyle=sc[1];x.fillText(label,tx+20,442);
+ // QR
+ rr(x,742,170,220,256,24);x.fillStyle='#fff';x.fill();const q=u.mid?qrCanvas(verifyUrl(u)):null;
+ if(q)x.drawImage(q,757,182,190,190);else{x.fillStyle='#0B2A66';x.font=`700 18px ${J}`;x.textAlign='center';x.fillText('QR code',852,280);x.textAlign='left'}
+ x.fillStyle='#0B2A66';x.font=`700 16px ${J}`;x.textAlign='center';x.fillText('Scan to verify',852,404);x.textAlign='left';
+ // footer
+ x.fillStyle='rgba(255,255,255,.1)';x.fillRect(0,H-74,W,74);x.fillStyle='#D5E2F7';x.font=`600 19px ${J}`;
+ const last=(u.mem||[]).filter(m=>m.y===y).pop();x.fillText(`Valid until ${yEnd(y)?fd(yEnd(y)):'—'}${last?'  ·  Issued '+fd(last.at):''}`,44,H-30);
+ x.textAlign='right';x.fillStyle='#9FD3FF';x.fillText(u.ch?'Chapter '+(ch?ch.acr:''):'Regional Council',W-44,H-30);x.textAlign='left';
+ x.restore();return c}
+const cardKey=(u,y)=>[u.id,u.mid,u.name,u.role,u.ch,u.status,(u.mem||[]).length,(u.photo||'').length,y,D.activeYear].join('|');
+async function cardUrl(u,y=S.year){const k=cardKey(u,y);if(CARD_CACHE.has(k))return CARD_CACHE.get(k);const c=await drawCard(u,y),url=c.toDataURL('image/png');CARD_CACHE.set(k,url);return url}
+function hydrateCards(){$$('img[data-card]').forEach(async im=>{const u=U(im.dataset.card);if(!u)return;try{im.src=await cardUrl(u,im.dataset.y||S.year);im.closest('.idwrap')?.classList.add('ready')}catch(e){console.error(e)}})}
+const cardImg=(u,y=S.year)=>`<div class="idwrap"><img data-card="${esc(u.id)}" data-y="${esc(y)}" alt="Digital membership ID of ${esc(u.name)}"></div>`;
+function saveBlob(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const fileBase=u=>`SFA-ID-${(u.mid||u.name).replace(/[^\w-]+/g,'_')}`;
+async function dlPng(u){toast('Preparing the ID…');const c=await drawCard(u);c.toBlob(b=>{saveBlob(b,fileBase(u)+'.png');toast('ID downloaded as PNG')},'image/png')}
+async function dlPdf(users,name){if(!users.length){toast('Choose at least one member');return}toast(`Preparing ${users.length} ID${users.length>1?'s':''}…`);await loadLibs();
+ if(!window.jspdf){toast('The PDF tool couldn’t load. Check your internet connection.');return}const {jsPDF}=window.jspdf;
+ if(users.length===1&&name!=='bulk'){const d=new jsPDF({unit:'mm',format:[85.6,54],orientation:'landscape'});d.addImage((await drawCard(users[0])).toDataURL('image/jpeg',.95),'JPEG',0,0,85.6,54);d.save(fileBase(users[0])+'.pdf');toast('ID downloaded as PDF');return}
+ const d=new jsPDF({unit:'mm',format:'a4'}),cw=85.6,chh=54,gx=8,gy=8,cols=2,rows=4,mx=(210-cols*cw-gx)/2,my=26;
+ for(let i=0;i<users.length;i++){const k=i%(cols*rows);if(k===0){if(i)d.addPage();d.setFontSize(10);d.setTextColor(90);d.text(`SFA Bicol · Membership IDs · ${yLabel(S.year)} · page ${Math.floor(i/(cols*rows))+1} of ${Math.ceil(users.length/(cols*rows))}`,mx,16);d.setDrawColor(200);}
+  const cx=mx+(k%cols)*(cw+gx),cy=my+Math.floor(k/cols)*(chh+gy);d.addImage((await drawCard(users[i])).toDataURL('image/jpeg',.92),'JPEG',cx,cy,cw,chh);d.rect(cx,cy,cw,chh)}
+ d.save(`SFA-Bicol-IDs-${S.year}-${users.length}.pdf`);toast(`${users.length} IDs downloaded as a print-ready PDF`)}
+
+/* --- pages --- */
+PG.myid=()=>{const u=me();if(!u)return noAccess();const st=memStat(u,D.activeYear);
+ return `<div class="wrap">${ph('Account','My membership ID',`Your digital SFA Bicol ID for ${yLabel(S.year)}. Show it at events, or let officers scan the QR code to check your status.`)}
+ <div class="split"><div class="card">${u.mid?cardImg(u):`<div class="empty"><div class="ico c-amber">${ic('clock')}</div><h2 style="justify-content:center">No membership number yet</h2><p>Your number is issued as soon as your chapter officers approve your membership.</p></div>`}
+ ${u.mid?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn sm" data-a="dl-png" data-id="${u.id}">${ic('upload')}Download PNG</button><button class="btn sm soft" data-a="dl-pdf" data-id="${u.id}">${ic('file')}Download PDF</button><button class="btn sm ghost" data-a="copy-verify" data-id="${u.id}">${ic('copy')}Copy verification link</button></div>`:''}</div>
+ <div class="grid"><div class="card"><h2>Status</h2><div class="li"><div><span class="mut xs">${yLabel(D.activeYear)}</span><b>${memChip(u,D.activeYear)}</b></div></div>${u.mid?`<div class="li"><div><span class="mut xs">Member no.</span><b>${esc(u.mid)}</b></div></div>`:''}<div class="li"><div><span class="mut xs">Valid until</span><b>${yEnd(D.activeYear)?fd(yEnd(D.activeYear)):'—'}</b></div></div>
+ ${st==='For renewal'?`<button class="btn mint" style="width:100%;margin-top:12px" data-a="renew">Renew for ${yLabel(D.activeYear)}</button>`:''}</div>
+ <div class="card"><h2>Membership history</h2>${memHistory(u)}</div></div></div></div>`};
+function memList(scope){const f=S.mf,q=f.q.trim().toLowerCase();return D.users.filter(u=>(u.mid||u.status!=='active')&&(scope==='all'||!scope||u.ch===scope)&&(f.ch==='all'||u.ch===f.ch)&&(f.st==='all'||memStat(u)===f.st)&&(!q||[u.name,u.mid,CH(u.ch).acr].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(a.mid||'zz').localeCompare(String(b.mid||'zz')))}
+S.mf={q:'',ch:'all',st:'all'};S.sel=new Set();
+const memTools=(sts)=>`<div class="tool"><label class="field">${ic('search')}<input id="mq" placeholder="Search name or member no." value="${esc(S.mf.q)}" aria-label="Search members"></label>${sel('mch',[['all','All chapters'],...D.chapters.map(c=>[c.id,c.acr])],S.mf.ch,'fsel','aria-label="Chapter"')}${sel('mst',[['all','Any status'],...sts.map(s=>[s,s])],S.mf.st,'fsel','aria-label="Status"')}</div>`;
+PG['members-dir']=()=>{const all=D.users.filter(u=>u.mid||u.status!=='active'),cnt=s=>all.filter(u=>memStat(u)===s).length;
+ const sts=S.year===D.activeYear?['Active','For renewal','Renewal pending','Pending','Suspended']:['Member','Not a member'];
+ return `<div class="wrap">${ph('Discover','Membership directory',`Membership status of every SFA Bicol member for ${yLabel(S.year)}. Scan any member’s ID QR code to land on their entry.`)}
+ <div class="chips" style="margin-bottom:14px">${sts.filter(s=>cnt(s)).map(s=>`<button class="chip ${MSTAT[s]}" data-a="mst" data-id="${s}" style="cursor:pointer;height:32px">${s} · ${cnt(s)}</button>`).join('')}</div>${memTools(sts)}<div id="mres"></div></div>`};
+function renderMem(){const el=$('#mres');if(!el)return;const L=memList('all'),P2=pg('md',L,15);
+ el.innerHTML=`<div class="active"><b>${L.length} member${L.length===1?'':'s'}</b></div>${L.length?`<div class="card"><div class="tbl"><table class="stack"><thead><tr><th>Member</th><th>Member no.</th><th>Chapter</th><th>Role</th><th>Status · ${yLabel(S.year)}</th><th>Member since</th><th class="n"></th></tr></thead><tbody>${P2.items.map(u=>{const first=[...(u.mem||[])].sort((a,b)=>a.at-b.at)[0];return `<tr><td data-l="Member"><span class="who">${av(u,36)}<span>${esc(u.name)}</span></span></td><td data-l="Member no." style="font-weight:700;white-space:nowrap">${esc(u.mid||'—')}</td><td data-l="Chapter">${u.ch?chip(u.ch):'<span class="chip v">Regional</span>'}</td><td data-l="Role">${ROLE[u.role]}</td><td data-l="Status">${memChip(u)}</td><td data-l="Since" class="mut">${first?yLabel(first.y):'—'}</td><td class="n">${u.mid?`<button class="btn xs soft" data-a="id-view" data-id="${u.id}">View ID</button>`:''}</td></tr>`}).join('')}</tbody></table></div>${PGH.md}</div>`:empty('users','No members match','Try another name, chapter or status.')}`}
+PG.idcards=()=>{const u=me();if(!(isOff(u)||isReg(u)))return noAccess();const miss=missingIds().filter(x=>isReg(u)||x.ch===u.ch);
+ return `<div class="wrap">${ph('Manage','Membership ID cards',`Download digital IDs one by one or as a print-ready A4 PDF (8 cards per page, ID-1 size 85.6 × 54 mm). ${yLabel(S.year)}.`,`${miss.length?`<button class="btn soft" data-a="assign-ids">${ic('plus')}Issue ${miss.length} missing ID${miss.length>1?'s':''}</button>`:''}<button class="btn" data-a="dl-bulk">${ic('file')}Download PDF for printing</button>`)}
+ ${memTools(['Active','For renewal','Renewal pending','Pending','Suspended'])}<div id="idres"></div></div>`};
+function renderIds(){const el=$('#idres');if(!el)return;const u=me(),L=memList(isReg(u)?'all':u.ch).filter(x=>x.mid),P2=pg('ic',L,12),allSel=L.length&&L.every(x=>S.sel.has(x.id));
+ el.innerHTML=`<div class="active"><b>${L.length} ID${L.length===1?'':'s'}</b><span>· ${S.sel.size} selected</span><button class="btn xs soft" data-a="sel-all">${allSel?'Clear selection':'Select all '+L.length}</button></div>
+ ${L.length?`<div class="sgrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))">${P2.items.map(x=>`<div class="card" style="padding:12px"><label class="chk" style="margin:0 0 8px"><input type="checkbox" data-sel="${x.id}" ${S.sel.has(x.id)?'checked':''}><span><b>${esc(x.name)}</b><br><span class="mut xs">${esc(x.mid)} · ${memStat(x)}</span></span></label>${cardImg(x)}<div style="display:flex;gap:6px;margin-top:10px"><button class="btn xs soft" data-a="dl-png" data-id="${x.id}">PNG</button><button class="btn xs soft" data-a="dl-pdf" data-id="${x.id}">PDF</button><button class="btn xs ghost" data-a="id-view" data-id="${x.id}">History</button></div></div>`).join('')}</div>${PGH.ic}`:empty('users','No IDs here yet','Approve members or issue missing IDs first.')}`;hydrateCards()}
+function idModal(u,verify){modal(verify?'Membership verification':esc(u.name),`${verify?`<div class="banner" style="background:${['Active','Member'].includes(memStat(u,D.activeYear))?'linear-gradient(135deg,#0E9F74,#12B886)':'linear-gradient(135deg,#B26F00,#F2A01C)'};margin-bottom:14px"><span style="font:800 22px Poppins,sans-serif">${['Active','Member'].includes(memStat(u,D.activeYear))?'✓ Active member':esc(memStat(u,D.activeYear))}</span><p style="min-width:0">${yLabel(D.activeYear)} · checked ${fd(Date.now())}</p></div>`:''}${u.mid?cardImg(u,D.activeYear):''}
+ <div class="grid g2" style="margin-top:14px"><div><span class="mut xs">Member no.</span><div style="font-weight:700">${esc(u.mid||'—')}</div></div><div><span class="mut xs">Chapter</span><div style="font-weight:700">${esc(u.ch?CH(u.ch).name:'Regional Council')}</div></div></div><h3 style="margin:16px 0 10px">Membership history</h3>${memHistory(u)}`,true);hydrateCards()}
+function checkHash(){const h=decodeURIComponent(location.hash||'');if(!h.startsWith('#id-'))return;const mid=h.slice(4),u=D.users.find(x=>x.mid===mid);if(u)idModal(u,true);else modal('Membership verification',`<p>No member with number <b>${esc(mid)}</b> was found.</p>`)}
+addEventListener('hashchange',checkHash);
+
+Object.assign(A,{
+ 'dl-png':id=>dlPng(U(id)),'dl-pdf':id=>dlPdf([U(id)]),
+ 'copy-verify':id=>copy(verifyUrl(U(id)),'Verification link copied'),
+ 'id-view':id=>idModal(U(id)),
+ mst:id=>{S.mf.st=id;S.pg.md=1;render()},
+ 'sel-all':()=>{const u=me(),L=memList(isReg(u)?'all':u.ch).filter(x=>x.mid);if(L.every(x=>S.sel.has(x.id)))S.sel.clear();else L.forEach(x=>S.sel.add(x.id));renderIds()},
+ 'dl-bulk':()=>{const u=me(),L=memList(isReg(u)?'all':u.ch).filter(x=>x.mid),pick=S.sel.size?L.filter(x=>S.sel.has(x.id)):L;dlPdf(pick,'bulk')},
+ 'assign-ids':()=>{const u=me(),L=missingIds().filter(x=>isReg(u)||x.ch===u.ch);L.forEach(x=>grantMem(x,(x.mem||[]).length?'Renewed':'Joined'));log(`Issued ${L.length} membership IDs`);save();render();toast(`${L.length} membership ID${L.length>1?'s':''} issued`)}
+});
+const _ap2=A['ap-user'];A['ap-user']=id=>{const x=U(id),ev=x&&x.renewal?'Renewed':'Joined';_ap2(id);if(x&&x.status==='active'){grantMem(x,ev);save();render()}};
+const _fu2=F.user;F.user=(fd,f)=>{const x=U(f.dataset.id),b=x.status;_fu2(fd,f);if(b!==x.status){if(x.status==='active')grantMem(x,b==='suspended'?'Reinstated':(x.mem||[]).length?'Renewed':'Joined');if(x.status==='suspended')memEvent(x,'Suspended');save();render()}};
+const _fny=F.newyear;F.newyear=fd=>{_fny(fd);D.users.filter(x=>x.status==='active').forEach(x=>grantMem(x,'Renewed'));save();render()};
+const _ffr=F.factory;F.factory=fd=>{_ffr(fd);const u=me();if(u){grantMem(u,'Joined');save();render()}};
+document.addEventListener('input',e=>{if(e.target.id==='mq'){S.mf.q=e.target.value;S.pg.md=1;S.pg.ic=1;renderMem();renderIds()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='mch'||t.id==='mst'){S.mf[t.id==='mch'?'ch':'st']=t.value;S.pg.md=1;S.pg.ic=1;renderMem();renderIds()}
+ if(t.dataset.sel){t.checked?S.sel.add(t.dataset.sel):S.sel.delete(t.dataset.sel);const b=$('#idres .active span');if(b)b.textContent='· '+S.sel.size+' selected'}});
+
 /* ================= Supabase sync ================= */
 const TB={chapters:'chapters',users:'profiles',startups:'startups',roles:'roles',apps:'applications',posts:'posts',subs:'submissions',traction:'traction',docs:'documents',notifs:'notifications',audit:'audit_log'};
 let sb=null,SNAP={},CSNAP={},pushT=null,pushing=false,again=false;
@@ -1176,13 +1331,14 @@ async function afterAuth(ses){if(!MEID||U(MEID))return;let st=null;try{st=JSON.p
  if(st&&st.email&&ses&&String(st.email).toLowerCase()===String(ses.user.email).toLowerCase()){createProfile(st);try{localStorage.removeItem(KEY+'-signup')}catch(e){}toast('Registration submitted — your chapter officers will review it');return}
  const md=(ses&&ses.user.user_metadata)||{};S.wiz={name:md.full_name||md.name||'',email:ses?ses.user.email:''};S.step=2;S.p='join'}
 async function boot(){S.year=D.activeYear;
- if(!REMOTE){render();return}
+ if(!REMOTE){render();checkHash();return}
  const demo=$('.demo');if(demo)demo.remove();$('#view').innerHTML=`<div class="wrap">${empty('clock','Connecting to Founders Nook…','Loading chapters, startups and events.')}</div>`;
  try{await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   const {data:{session}}=await sb.auth.getSession();MEID=session?session.user.id:null;await pullAll();S.year=D.activeYear;await afterAuth(session);subscribe();
   sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY'){setTimeout(()=>modal('Set a new password',`<form data-f="newpass">${fld('New password',inp('password','','password','required minlength="8" autocomplete="new-password"'))}<button class="btn" style="width:100%">Save password</button></form>`),50);return}
    const id=ses?ses.user.id:null;if(id!==MEID){MEID=id;setTimeout(async()=>{try{await pullAll();await afterAuth(ses)}catch(e){toast(e.message)}render()},0)}})}
  catch(e){$('#view').innerHTML=`<div class="wrap">${empty('x','Couldn’t connect to the database',esc(e.message||String(e))+'. Check SUPABASE_URL and SUPABASE_KEY at the top of index.html, and that the project is not paused.','','c-coral')}</div>`;return}
+ setTimeout(checkHash,300);
  try{render()}catch(e){console.error(e);$('#view').innerHTML=`<div class="wrap">${empty('x','Something went wrong while loading',esc(e.message||String(e)),'','c-coral')}</div>`}}
 
 /* ================= events ================= */
@@ -1193,18 +1349,18 @@ document.addEventListener('click',e=>{
  if(t.dataset.close!==undefined){if(e.target===t)closeLayer();return}
  if(t.dataset.pi!==undefined){PI[+t.dataset.pi]?.a();return}
  if(t.dataset.go){if(t.tagName==='A'||t.tagName==='BUTTON'||t.getAttribute('role')||t.classList.contains('li'))go(t.dataset.go,t.dataset.id);return}
- if(t.dataset.sf){const k=t.dataset.sf,v=t.dataset.v;if(k==='ch'){S.f.ch.has(v)?S.f.ch.delete(v):S.f.ch.add(v)}else S.f[k]=v;render();return}
+ if(t.dataset.sf){const k=t.dataset.sf,v=t.dataset.v;if(k==='ch'){S.f.ch.has(v)?S.f.ch.delete(v):S.f.ch.add(v)}else S.f[k]=v;S.pg.su=1;render();return}
  const a=t.dataset.a;if(A[a]){e.preventDefault();A[a](t.dataset.id,t)}
 });
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();F[f.dataset.f]&&F[f.dataset.f](new FormData(f),f)});
 document.addEventListener('input',e=>{const t=e.target;
- if(t.id==='sq'){S.f.q=t.value;renderSu()}if(t.id==='rq'){S.rf.q=t.value;renderRoles()}if(t.id==='uq'){S.uf.q=t.value;renderUsers()}
+ if(t.id==='sq'){S.f.q=t.value;S.pg.su=1;renderSu()}if(t.id==='rq'){S.rf.q=t.value;S.pg.ro=1;renderRoles()}if(t.id==='uq'){S.uf.q=t.value;S.pg.us=1;renderUsers()}
  if(t.dataset.w){D.weights[t.dataset.w]=+t.value;save();clearTimeout(t._h);t._h=setTimeout(()=>{render();const n=$(`[data-w="${t.dataset.w}"]`);n&&n.focus()},250)}});
 document.addEventListener('change',e=>{const t=e.target;
- if(t.id==='ySel'||t.id==='ySel2'){S.year=t.value;closeLayer();render();toast('Viewing '+yLabel(S.year));return}
+ if(t.id==='ySel'||t.id==='ySel2'){S.year=t.value;S.pg={};closeLayer();render();toast('Viewing '+yLabel(S.year));return}
  if(t.id==='acct'){t.value?A.as(t.value):A.logout();return}
- if(t.dataset.sfs){S.f[t.dataset.sfs]=t.value;renderSu()}if(t.dataset.rfs){S.rf[t.dataset.rfs]=t.value;renderRoles()}if(t.dataset.ufs){S.uf[t.dataset.ufs]=t.value;renderUsers()}
- if(t.id==='lbind'){S.lbInd=t.value;render()}if(t.id==='scopeSel'){S.scope=t.value;render()}
+ if(t.dataset.pp){const k=t.dataset.pp;S.pp[k]=+t.value;S.pg[k]=1;rer(k);return}if(t.dataset.sfs){S.f[t.dataset.sfs]=t.value;S.pg.su=1;renderSu()}if(t.dataset.rfs){S.rf[t.dataset.rfs]=t.value;S.pg.ro=1;renderRoles()}if(t.dataset.ufs){S.pg.us=1;S.uf[t.dataset.ufs]=t.value;renderUsers()}
+ if(t.id==='lbind'){S.lbInd=t.value;S.pg.lb=1;render()}if(t.id==='scopeSel'){S.scope=t.value;render()}
  if(t.dataset.up){const file=t.files[0];if(!file)return;const k=t.dataset.up;
   if(k==='doc'){S.upFile=file;return}if(k==='rq'){S.rqFiles[t.dataset.rq]=file;return}if(k==='restore'){readRestore(file);t.value='';return}
   if(file.size>8e6){toast('Image is too large (max 8 MB)');return}
@@ -1232,7 +1388,7 @@ function netLoop(c,opts){const x=c.getContext('2d');let W,H,N=[],Q=[],last=0;
  size();c._size=size;requestAnimationFrame(frame)}
 netLoop($('#bg'),{max:40,den:34000,la:.12,da:.25,color:()=>dark()?'170,185,255':'120,132,200'});
 function heroNet(){const c=$('#heroNet');if(c&&!c._on){c._on=1;netLoop(c,{max:46,den:16000,la:.22,da:.5,color:()=>'159,211,255'})}}
-addEventListener('resize',()=>{$('#bg')._size&&$('#bg')._size();const h=$('#heroNet');h&&h._size&&h._size()});
+addEventListener('resize',()=>{fitBar();$('#bg')._size&&$('#bg')._size();const h=$('#heroNet');h&&h._size&&h._size()});
 
 boot();
 }
